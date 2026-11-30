@@ -1,12 +1,16 @@
 import { Router } from 'express';
 import { addSignup, listSignups } from '../store.js';
 import { slugify } from '../utils/slugify.js';
+import { validateSignup } from '../utils/validateSignup.js';
 
 const router = Router();
 
-// TODO: validate input before saving
 router.post('/', (req, res) => {
-  const { name, email, password, team } = req.body;
+  const { valid, errors, values } = validateSignup(req.body);
+  if (!valid) {
+    return res.status(400).json({ error: Object.values(errors)[0], errors });
+  }
+  const { name, email, password, team } = values;
   const record = addSignup({
     name,
     email,
