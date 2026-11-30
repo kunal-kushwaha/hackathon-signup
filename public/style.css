@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; background: #0b0b0f; color: #f4f4f5; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+main { width: min(420px, 90vw); }
+form { display: grid; gap: 12px; }
+label { display: grid; gap: 4px; font-size: 14px; }
+input { padding: 10px; border-radius: 8px; border: 1px solid #3f3f46; background: #18181b; color: inherit; }
+button { padding: 10px; border-radius: 8px; border: 0; background: #f4f4f5; color: #0b0b0f; font-weight: 600; cursor: pointer; }
