@@ -9,11 +9,11 @@
 <body>
   <main>
     <h1>Join the hackathon</h1>
-    <form id="signup">
-      <label>Name <input name="name" /></label>
-      <label>Email <input name="email" /></label>
-      <label>Password <input name="password" type="password" /></label>
-      <label>Team name (optional) <input name="team" /></label>
+    <form id="signup" novalidate>
+      <label>Name <input name="name" maxlength="100" autocomplete="name" /></label>
+      <label>Email <input name="email" type="email" maxlength="254" autocomplete="email" /></label>
+      <label>Password <input name="password" type="password" maxlength="128" autocomplete="new-password" /></label>
+      <label>Team name (optional) <input name="team" maxlength="50" /></label>
       <button type="submit">Sign up</button>
       <p id="message" role="status"></p>
     </form>
