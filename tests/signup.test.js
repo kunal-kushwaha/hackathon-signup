@@ -91,6 +91,21 @@ describe('POST /api/signup', () => {
     expect(listSignups()).toHaveLength(0);
   });
 
+  it.each([['empty', ''], ['whitespace-only', '   '], ['null', null]])('returns 400 for %s email', async (_label, email) => {
+    const res = await request(createApp()).post('/api/signup').send({ ...valid, email });
+    expect(res.status).toBe(400);
+    expect(res.body.errors.email).toBe('Email is required');
+    expect(listSignups()).toHaveLength(0);
+  });
+
+  it('returns 400 when email is missing', async () => {
+    const { email, ...noEmail } = valid;
+    const res = await request(createApp()).post('/api/signup').send(noEmail);
+    expect(res.status).toBe(400);
+    expect(res.body.errors.email).toBe('Email is required');
+    expect(listSignups()).toHaveLength(0);
+  });
+
   it('returns 400 listing every invalid field for an empty body', async () => {
     const res = await request(createApp()).post('/api/signup').send({});
     expect(res.status).toBe(400);
